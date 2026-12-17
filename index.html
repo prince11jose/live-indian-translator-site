@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Indian Translator — understand Indian languages in real time</title>
+<meta name="description" content="Live Indian Translator listens to people speaking Hindi, Marathi, Tamil, Kannada and 18 more Indian languages and translates them into English in real time, on your screen and in your earbuds. Works offline too.">
+<meta property="og:title" content="Live Indian Translator">
+<meta property="og:description" content="Hear it in any Indian language. Understand it in English, live, in your earbuds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233b82f6'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E0%A4%85%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #07121f;
+  --bg2: #0b1d33;
+  --card: rgba(255, 255, 255, 0.055);
+  --card-edge: rgba(255, 255, 255, 0.12);
+  --ink: #eef4fb;
+  --ink-dim: #a9bbd1;
+  --blue: #3b82f6;
+  --blue-deep: #1d4ed8;
+  --amber: #f59e0b;
+  --teal: #2dd4bf;
+  --radius: 18px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(245, 158, 11, 0.13), transparent 60%),
+    radial-gradient(1000px 700px at 10% 0%, rgba(59, 130, 246, 0.28), transparent 55%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 40%);
+}
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+.wrap.narrow { max-width: 780px; padding-bottom: 70px; }
+header.site { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; color: var(--ink); text-decoration: none; }
+.logo .dot {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--amber));
+  display: grid; place-items: center; font-size: .95rem; font-weight: 800; color: #fff;
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.45);
+}
+nav.top { display: flex; gap: 22px; font-size: .93rem; }
+nav.top a, a.back { color: var(--ink-dim); text-decoration: none; }
+nav.top a:hover, a.back:hover { color: var(--ink); }
+@media (max-width: 620px) { nav.top { display: none; } }
+
+.hero { padding: 72px 0 40px; text-align: center; }
+.hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); line-height: 1.14; font-weight: 800; letter-spacing: -.02em; max-width: 840px; margin: 0 auto; }
+.grad { background: linear-gradient(90deg, #60a5fa, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.sub { max-width: 660px; margin: 22px auto 0; color: var(--ink-dim); font-size: 1.08rem; }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .98rem; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); box-shadow: 0 8px 26px rgba(29, 78, 216, 0.5); }
+.btn-ghost { color: var(--ink); background: var(--card); border: 1px solid var(--card-edge); }
+.cta-note { margin-top: 14px; font-size: .84rem; color: var(--ink-dim); }
+
+.demo { margin: 52px auto 0; max-width: 560px; background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 22px 24px; text-align: left; }
+.demo .line { padding: 10px 0; border-bottom: 1px solid var(--card-edge); }
+.demo .line:last-child { border-bottom: none; }
+.demo .src { color: var(--ink-dim); font-size: .95rem; }
+.demo .src span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); margin-right: 8px; }
+.demo .en { font-size: 1.08rem; font-weight: 600; }
+
+section { padding: 64px 0 10px; }
+section h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); text-align: center; letter-spacing: -.01em; }
+section p.lead { text-align: center; color: var(--ink-dim); max-width: 640px; margin: 12px auto 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 34px; }
+.card { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 22px; }
+.card .ico { font-size: 1.6rem; }
+.card h3 { margin: 10px 0 6px; font-size: 1.08rem; }
+.card p { color: var(--ink-dim); font-size: .95rem; }
+.steps { counter-reset: s; }
+.steps .card h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: .85rem; margin-right: 10px; }
+.langs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+.langs span { background: var(--card); border: 1px solid var(--card-edge); border-radius: 999px; padding: 7px 14px; font-size: .92rem; }
+.langs span small { color: var(--ink-dim); margin-left: 6px; }
+details { background: var(--card); border: 1px solid var(--card-edge); border-radius: 14px; padding: 16px 20px; margin-top: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--ink-dim); margin-top: 10px; font-size: .95rem; }
+.faq { max-width: 760px; margin: 30px auto 0; }
+footer { margin-top: 70px; padding: 30px 0 50px; border-top: 1px solid var(--card-edge); color: var(--ink-dim); font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--ink-dim); }
+
+/* policy pages */
+.doc h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.02em; margin: 20px 0 6px; }
+.doc .updated { color: var(--ink-dim); font-size: .9rem; margin-bottom: 34px; }
+.doc h2 { font-size: 1.25rem; margin: 38px 0 12px; text-align: left; }
+.doc p, .doc li { color: var(--ink-dim); font-size: .97rem; }
+.doc p { margin-bottom: 14px; }
+.doc strong { color: var(--ink); }
+.doc ul { padding-left: 22px; margin-bottom: 14px; }
+.doc li { margin-bottom: 8px; }
+.doc a { color: var(--teal); }
+.doc table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--card); border: 1px solid var(--card-edge); border-radius: 12px; overflow: hidden; font-size: .93rem; }
+.doc th, .doc td { text-align: left; padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--card-edge); }
+.doc tr:last-child td { border-bottom: none; }
+.doc th { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+.doc td:first-child { color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="index.html"><span class="dot">अ</span> Live Indian Translator</a>
+    <nav class="top">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#languages">Languages</a>
+      <a href="#faq">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Understand every Indian language around you, <span class="grad">live in English</span></h1>
+    <p class="sub">Live Indian Translator listens to the people around you and translates what they say into English as they speak, on your screen and in your earbuds. It keeps listening while it translates, so nothing is missed, and it works offline too.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#how">See how it works</a>
+      <a class="btn btn-ghost" href="#languages">22 Indian languages</a>
+    </div>
+    <p class="cta-note">Coming soon to Google Play for Android.</p>
+
+    <div class="demo" aria-label="Example of live translation">
+      <div class="line"><div class="src"><span>Marathi</span>तुम्ही कुठे जात आहात?</div><div class="en">Where are you going?</div></div>
+      <div class="line"><div class="src"><span>Hindi</span>बस अभी दस मिनट में आएगी।</div><div class="en">The bus will come in ten minutes.</div></div>
+      <div class="line"><div class="src"><span>Tamil</span>இது எவ்வளவு விலை?</div><div class="en">How much does this cost?</div></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Made for real conversations</h2>
+    <p class="lead">Built for the moments when people around you speak a language you don't follow.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🎧</div><h3>Listen</h3><p>Point your phone or earbuds at the room. Speech is shown as live captions in English and can be spoken into your earbuds.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Conversation</h3><p>Talk back and forth with someone. Each side is detected automatically and translated for the other person.</p></div>
+      <div class="card"><div class="ico">⌨️</div><h3>Text</h3><p>Type or paste text in any supported language and get the English straight away.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>No waiting for pauses</h3><p>It keeps listening while it translates, so people who talk without stopping are still followed.</p></div>
+      <div class="card"><div class="ico">📴</div><h3>Works offline</h3><p>Download the AI4Bharat speech and translation models once, and translation runs entirely on your phone.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>Auto-detect</h3><p>Not sure which language it is? The app works out which of your chosen languages is being spoken.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="grid steps">
+      <div class="card"><h3>Pick your languages</h3><p>Choose the languages you expect to hear. For offline use, download their models in Settings.</p></div>
+      <div class="card"><h3>Tap the mic</h3><p>The app listens through your phone or your Bluetooth earbuds' microphone.</p></div>
+      <div class="card"><h3>Read or hear English</h3><p>Translations appear as captions within a couple of seconds and can be read aloud in your earbuds.</p></div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <h2>22 Indian languages to English</h2>
+    <p class="lead">Every language below works offline with on-device AI4Bharat models. Online mode with Sarvam AI covers the most widely spoken ones.</p>
+    <div class="langs">
+      <span>Hindi<small>हिन्दी</small></span><span>Marathi<small>मराठी</small></span><span>Bengali<small>বাংলা</small></span>
+      <span>Tamil<small>தமிழ்</small></span><span>Telugu<small>తెలుగు</small></span><span>Kannada<small>ಕನ್ನಡ</small></span>
+      <span>Malayalam<small>മലയാളം</small></span><span>Gujarati<small>ગુજરાતી</small></span><span>Punjabi<small>ਪੰਜਾਬੀ</small></span>
+      <span>Odia<small>ଓଡ଼ିଆ</small></span><span>Urdu<small>اردو</small></span><span>Assamese<small>অসমীয়া</small></span>
+      <span>Nepali<small>नेपाली</small></span><span>Konkani<small>कोंकणी</small></span><span>Maithili<small>मैथिली</small></span>
+      <span>Sanskrit<small>संस्कृतम्</small></span><span>Sindhi<small>سنڌي</small></span><span>Kashmiri<small>کٲشُر</small></span>
+      <span>Manipuri<small>ꯃꯤꯇꯩꯂꯣꯟ</small></span><span>Bodo<small>बड़ो</small></span><span>Dogri<small>डोगरी</small></span>
+      <span>Santali<small>ᱥᱟᱱᱛᱟᱲᱤ</small></span>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does it work without internet?</summary><p>Yes. Download the offline models for your languages in Settings (about 200 MB per language for speech, plus about 240 MB for translation). After that, listening and translating happen entirely on your phone.</p></details>
+      <details><summary>What does online mode use?</summary><p>Online mode uses Sarvam AI for speech recognition and translation. You enter your own Sarvam API key in Settings; it is stored only on your phone.</p></details>
+      <details><summary>Can I use my earbuds?</summary><p>Yes. The app can listen through your Bluetooth earbuds' microphone and read the English translation into them, while it keeps listening.</p></details>
+      <details><summary>Does it record my conversations?</summary><p>No. Audio is only used to translate while you're listening and is not saved. See the <a href="privacy.html" style="color:var(--teal)">privacy policy</a> for details.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. The app is free and shows a small ad banner.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Live Indian Translator</span>
+    <span><a href="privacy.html">Privacy policy</a> · <a href="mailto:play-support@princejose.dev">play-support@princejose.dev</a></span>
+  </footer>
+</div>
+</body>
+</html>

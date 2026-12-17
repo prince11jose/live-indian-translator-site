@@ -1,0 +1,8 @@
+# Live Indian Translator site
+
+Landing page and privacy policy for Live Indian Translator, the Android app that translates 22 Indian languages into English in real time.
+
+- `index.html`: landing page
+- `privacy.html`: privacy policy (linked from the Google Play listing)
+
+Served with GitHub Pages from the `main` branch root.
